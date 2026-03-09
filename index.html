@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tu cesta - Valle y Vega</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:linear-gradient(135deg,#f5f0e8,#e8f0e5);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem;color:#2d5016}
+    .card{background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.08);max-width:520px;width:100%;overflow:hidden}
+    .hdr{background:linear-gradient(135deg,#2d5016,#4a7c2e);color:#fff;padding:1.5rem 2rem;text-align:center}
+    .hdr h1{font-size:1.3rem;margin-bottom:.2rem}
+    .hdr p{opacity:.8;font-size:.85rem}
+    .body{padding:1.2rem 1.5rem}
+    .item{display:flex;align-items:center;gap:.8rem;padding:.65rem 0;border-bottom:1px solid #f0ede8}
+    .item:last-child{border-bottom:none}
+    .item img{width:52px;height:52px;border-radius:8px;object-fit:cover;background:#f5f0e8;flex-shrink:0}
+    .item .noimg{width:52px;height:52px;border-radius:8px;background:#f0ede8;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+    .item .info{flex:1;min-width:0}
+    .item .name{font-size:.88rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .item .qty{font-size:.78rem;color:#888}
+    .item .price{font-weight:600;font-size:.92rem;white-space:nowrap}
+    .totrow{display:flex;justify-content:space-between;padding:.8rem 0 .3rem;margin-top:.4rem;border-top:2px solid #e8e0d0;font-weight:700;font-size:1.05rem}
+    .steps{padding:1rem 1.5rem;background:#f9f7f3}
+    .steps h2{font-size:.95rem;margin-bottom:.6rem;color:#1a3a0a}
+    .step{display:flex;gap:.6rem;align-items:flex-start;margin-bottom:.6rem;font-size:.85rem;line-height:1.4}
+    .step .num{background:#4a7c2e;color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0;margin-top:.1rem}
+    .links{padding:1rem 1.5rem}
+    .links a{display:flex;align-items:center;gap:.6rem;padding:.6rem .8rem;margin-bottom:.4rem;border-radius:10px;background:#f0f7ec;color:#2d5016;text-decoration:none;font-size:.88rem;transition:all .15s;border:1px solid transparent}
+    .links a:hover{background:#e0f0d8;border-color:#c0ddb0}
+    .links a img{width:36px;height:36px;border-radius:6px;object-fit:cover;flex-shrink:0}
+    .links a .noimg2{width:36px;height:36px;border-radius:6px;background:#e0edd8;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+    .links a .ltext{flex:1;min-width:0}
+    .links a .lname{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+    .links a .lqty{font-size:.78rem;color:#888}
+    .links a .arrow{color:#4a7c2e;font-size:1.2rem;flex-shrink:0}
+    .cart-link{display:block;padding:.85rem;text-align:center;background:#4a7c2e;color:#fff!important;border-radius:10px;font-weight:600;font-size:1rem;text-decoration:none;margin:.3rem 0;transition:background .2s}
+    .cart-link:hover{background:#3a6424}
+    .footer{text-align:center;padding:.8rem;font-size:.72rem;color:#bbb;border-top:1px solid #f0ede8}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="hdr">
+      <h1>Tu cesta ecologica</h1>
+      <p>Valle y Vega - Agroecologia de Granada</p>
+    </div>
+
+    <div class="body" id="cart-items"></div>
+
+    <div class="steps">
+      <h2>Como completar tu pedido</h2>
+      <div class="step"><span class="num">1</span><span>Haz clic en cada producto de abajo. Se abrira en Valle y Vega.</span></div>
+      <div class="step"><span class="num">2</span><span>Ajusta la cantidad y pulsa "Anadir al carrito" en cada pagina.</span></div>
+      <div class="step"><span class="num">3</span><span>Cuando tengas todos, haz clic en "Ver carrito" para pagar.</span></div>
+    </div>
+
+    <div class="links" id="product-links"></div>
+
+    <div class="footer">Powered by ValleVega API - 27 productos, total estimado 169.54 EUR</div>
+  </div>
+
+  <script>
+    const items = [{"productId":6216,"quantity":1,"name":"Aguacate FUERTE Ecológico","price":3.9,"url":"https://tienda.valleyvega.org/es/fruta-eco/6216-aguacate-fuerte-ecologico.html","imageUrl":"https://tienda.valleyvega.org/5844-home_default/aguacate-fuerte-ecologico.jpg"},{"productId":6235,"quantity":1,"name":"Apio Verde CON HOJAS -GRANEL- Ecológico","price":3.1,"url":"https://tienda.valleyvega.org/es/verdura-eco/6235-apio-verde-con-hojas-granel-ecologico.html","imageUrl":"https://tienda.valleyvega.org/5921-home_default/apio-verde-con-hojas-granel-ecologico.jpg"},{"productId":32,"quantity":1,"name":"Berenjena NEGRA Ecológica","price":3.5,"url":"https://tienda.valleyvega.org/es/verdura-eco/32-berenjena-negra-ecologica.html","imageUrl":"https://tienda.valleyvega.org/5753-home_default/berenjena-negra-ecologica.jpg"},{"productId":6256,"quantity":1,"name":"Boniato Asado GRANEL Ecológico ","price":8.2,"url":"https://tienda.valleyvega.org/es/verdura-eco/6256-boniato-asado-granel-ecologico.html","imageUrl":"https://tienda.valleyvega.org/4712-home_default/boniato-asado-granel-ecologico.jpg"},{"productId":6120,"quantity":1,"name":"Boniato naranja ecológico","price":3.5,"url":"https://tienda.valleyvega.org/es/verdura-eco/6120-boniato-naranja-ecologico.html","imageUrl":"https://tienda.valleyvega.org/5798-home_default/boniato-naranja-ecologico.jpg"},{"productId":6291,"quantity":1,"name":"Brocoli GRANEL Ecológico ","price":3.95,"url":"https://tienda.valleyvega.org/es/verdura-eco/6291-brocoli-granel-ecologico.html","imageUrl":"https://tienda.valleyvega.org/5916-home_default/brocoli-granel-ecologico.jpg"},{"productId":1711,"quantity":1,"name":"Calabacín Ecológico","price":4.1,"url":"https://tienda.valleyvega.org/es/verdura-eco/1711-calabacin-ecologico.html","imageUrl":"https://tienda.valleyvega.org/4126-home_default/calabacin-ecologico.jpg"},{"productId":50,"quantity":1,"name":"Champiñón portobello a Granel Ecológico","price":8.35,"url":"https://tienda.valleyvega.org/es/verdura-eco/50-champinon-portobello-a-granel-ecologico.html","imageUrl":"https://tienda.valleyvega.org/57-home_default/champinon-portobello-a-granel-ecologico.jpg"},{"productId":6346,"quantity":1,"name":"Chirimoyo Conversión ","price":4.4,"url":"https://tienda.valleyvega.org/es/fruta-eco/6346-chirimoyo-conversion.html","imageUrl":"https://tienda.valleyvega.org/5946-home_default/chirimoyo-conversion.jpg"},{"productId":5697,"quantity":1,"name":"ACEITE AOVE BIOMUNTASIL PET 2l Ecológico.","price":21.95,"url":"https://tienda.valleyvega.org/es/aceites-eco/5697-aceite-aove-biomuntasil-pet-2l.html","imageUrl":"https://tienda.valleyvega.org/4328-home_default/aceite-aove-biomuntasil-pet-2l-ecologico.jpg"},{"productId":407,"quantity":1,"name":"Salsa soja Tamari 250ml Ecológica ","price":5.95,"url":"https://tienda.valleyvega.org/es/condimentos-y-sal-eco/407-salsa-soja-tamari-250ml-ecologica-8435037802808.html","imageUrl":"https://tienda.valleyvega.org/3060-home_default/salsa-soja-tamari-250ml-ecologica.jpg"},{"productId":5992,"quantity":2,"name":"Algas Nori 6Ud Eco","price":4.35,"url":"https://tienda.valleyvega.org/es/algas/5992-algas-nori-6ud-eco-8436565962736.html","imageUrl":"https://tienda.valleyvega.org/4337-home_default/algas-nori-6ud-eco.jpg"},{"productId":6169,"quantity":1,"name":"Kiwi Ecológico","price":4.5,"url":"https://tienda.valleyvega.org/es/fruta-eco/6169-kiwi-ecologico.html","imageUrl":"https://tienda.valleyvega.org/5872-home_default/kiwi-ecologico.jpg"},{"productId":6155,"quantity":1,"name":"Manzana GOLDEN Ecológica","price":3.2,"url":"https://tienda.valleyvega.org/es/fruta-eco/6155-manzana-golden-ecologica.html","imageUrl":"https://tienda.valleyvega.org/5895-home_default/manzana-golden-ecologica.jpg"},{"productId":6029,"quantity":1,"name":"Maracuya Ecológica","price":11.25,"url":"https://tienda.valleyvega.org/es/fruta-eco/6029-maracuya-ecologica.html","imageUrl":"https://tienda.valleyvega.org/5618-home_default/maracuya-ecologica.jpg"},{"productId":3227,"quantity":1,"name":"Plátano de canarias Ecológico","price":3.2,"url":"https://tienda.valleyvega.org/es/fruta-eco/3227-platano-de-canarias-ecologico.html","imageUrl":"https://tienda.valleyvega.org/4620-home_default/platano-de-canarias-ecologico.jpg"},{"productId":6285,"quantity":1,"name":"Pera conferencia Ecológica","price":3.95,"url":"https://tienda.valleyvega.org/es/fruta-eco/6285-pera-conferencia-ecologica.html","imageUrl":"https://tienda.valleyvega.org/5910-home_default/pera-conferencia-ecologica.jpg"},{"productId":6253,"quantity":1,"name":"Papaya Ecológica","price":3.99,"url":"https://tienda.valleyvega.org/es/fruta-eco/6253-papaya-ecologica.html","imageUrl":"https://tienda.valleyvega.org/5870-home_default/papaya-ecologica.jpg"},{"productId":1290,"quantity":2,"name":"Huevos D´Pluma media docena Ecológico","price":2.95,"url":"https://tienda.valleyvega.org/es/lacteos-yogures-y-huevos-eco/1290-huevos-dpluma-media-docena-ecologico-8436568403403.html","imageUrl":"https://tienda.valleyvega.org/2937-home_default/huevos-dpluma-media-docena-ecologico.jpg"},{"productId":4551,"quantity":4,"name":"Mantequilla SIN SAL Village 250g Ecológica ","price":6.8,"url":"https://tienda.valleyvega.org/es/lacteos-yogures-y-huevos-eco/4551-mantequilla-sin-sal-village-250g-ecologica-5410603018572.html","imageUrl":"https://tienda.valleyvega.org/2951-home_default/mantequilla-sin-sal-village-250g-ecologica.jpg"},{"productId":509,"quantity":1,"name":"Leche Buen Pastor 1l ENTERA Ecológica ","price":2.7,"url":"https://tienda.valleyvega.org/es/lacteos-yogures-y-huevos-eco/509-leche-buen-pastor-1l-entera-ecologica-8410398000155.html","imageUrl":"https://tienda.valleyvega.org/2942-home_default/leche-buen-pastor-1l-entera-ecologica.jpg"},{"productId":5534,"quantity":1,"name":"Zanahorias -SIN HOJAS- Ecológica","price":2.8,"url":"https://tienda.valleyvega.org/es/verdura-eco/5534-zanahorias-sin-hojas-ecologica.html","imageUrl":"https://tienda.valleyvega.org/4151-home_default/zanahorias-sin-hojas-ecologica.jpg"},{"productId":6105,"quantity":1,"name":"Pepino medio frances Ecológico","price":5.15,"url":"https://tienda.valleyvega.org/es/verdura-eco/6105-pepino-medio-frances-ecologico.html","imageUrl":"https://tienda.valleyvega.org/4464-home_default/pepino-medio-frances-ecologico.jpg"},{"productId":6021,"quantity":1,"name":"Pimiento California ROJO Ecológico   ","price":6.9,"url":"https://tienda.valleyvega.org/es/verdura-eco/6021-pimiento-california-rojo-ecologico.html","imageUrl":"https://tienda.valleyvega.org/5633-home_default/pimiento-california-rojo-ecologico.jpg"},{"productId":6136,"quantity":1,"name":"Patata BLANCA Ecologica ","price":2.25,"url":"https://tienda.valleyvega.org/es/verdura-eco/6136-patata-blanca-ecologica.html","imageUrl":"https://tienda.valleyvega.org/5950-home_default/patata-blanca-ecologica.jpg"},{"productId":1792,"quantity":1,"name":"Yogur natural de OVEJA 420 ml ecológico  ","price":3.95,"url":"https://tienda.valleyvega.org/es/lacteos-yogures-y-huevos-eco/1792-yogur-natural-de-oveja-420-ml-ecologico-8437000140481.html","imageUrl":"https://tienda.valleyvega.org/2979-home_default/yogur-natural-de-oveja-420-ml-ecologico.jpg"},{"productId":4524,"quantity":1,"name":"Huevos Aviguardal media docena Ecológico","price":3,"url":"https://tienda.valleyvega.org/es/lacteos-yogures-y-huevos-eco/4524-huevos-aviguardal-media-docena-ecologico-8414606545629.html","imageUrl":"https://tienda.valleyvega.org/2936-home_default/huevos-aviguardal-media-docena-ecologico.jpg"}];
+    const total = 169.54;
+    const CART = 'https://tienda.valleyvega.org/es/carrito';
+
+    // Render cart summary
+    const cartEl = document.getElementById('cart-items');
+    items.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'item';
+      const imgHtml = item.imageUrl
+        ? '<img src="' + item.imageUrl + '" alt="" loading="lazy">'
+        : '<div class="noimg">🫒</div>';
+      div.innerHTML = imgHtml +
+        '<div class="info"><div class="name">' + item.name + '</div><div class="qty">x' + item.quantity + '</div></div>' +
+        '<div class="price">' + (item.price * item.quantity).toFixed(2) + ' &euro;</div>';
+      cartEl.appendChild(div);
+    });
+    const totDiv = document.createElement('div');
+    totDiv.className = 'totrow';
+    totDiv.innerHTML = '<span>Total estimado</span><span>' + total.toFixed(2) + ' &euro;</span>';
+    cartEl.appendChild(totDiv);
+
+    // Render product links (all open in same tab "vvshop")
+    const linksEl = document.getElementById('product-links');
+    items.forEach((item, i) => {
+      const a = document.createElement('a');
+      a.href = item.url;
+      a.target = 'vvshop';
+      const imgHtml = item.imageUrl
+        ? '<img src="' + item.imageUrl + '" alt="" loading="lazy">'
+        : '<div class="noimg2">🫒</div>';
+      a.innerHTML = imgHtml +
+        '<div class="ltext"><span class="lname">' + item.name + '</span><span class="lqty">Cantidad: ' + item.quantity + '</span></div>' +
+        '<span class="arrow">&rarr;</span>';
+      linksEl.appendChild(a);
+    });
+
+    // Cart link at bottom
+    const cartLink = document.createElement('a');
+    cartLink.href = CART;
+    cartLink.target = 'vvshop';
+    cartLink.className = 'cart-link';
+    cartLink.textContent = 'Ver carrito en Valle y Vega';
+    linksEl.appendChild(cartLink);
+  </script>
+</body>
+</html>
